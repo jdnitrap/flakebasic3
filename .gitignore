@@ -1,0 +1,6 @@
+result
+result-*
+*.qcow2
+.grok-write-*.tmp
+secrets/*.json
+!secrets/.gitkeep

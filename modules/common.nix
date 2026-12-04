@@ -1,0 +1,41 @@
+# Settings shared by every machine (video: comin + secrets + reports).
+{ config, lib, ... }:
+{
+  imports = [
+    ./report-deployments.nix
+    ./binary-cache.nix
+    ./secrets.nix
+  ];
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  # Each machine pulls this repository and switches to nixosConfigurations.<hostname>.
+  # After you push flakebasic3 to GitHub/Forgejo, set url to that remote.
+  services.comin = {
+    enable = true;
+    remotes = [
+      {
+        name = "origin";
+        url = "https://github.com/jdnitrap/flakebasic3.git";
+        branches.main.name = "main";
+        auth.access_token_path = lib.mkIf (config.sops.secrets ? comin-token) config.sops.secrets.comin-token.path;
+      }
+    ];
+  };
+
+  # Address machines use to reach the nixos-manager console (set when console is up).
+  fleet.deployReport.url = null; # e.g. "http://nixos-manager:8080" or Tailscale IP
+
+  fleet.binaryCache = {
+    url = null;
+    publicKey = null;
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+  };
+}
