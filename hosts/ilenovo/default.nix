@@ -3,13 +3,17 @@
 { pkgs, ... }:
 {
   imports = [
-    ../../modules/hardware-placeholder.nix
+    ./hardware-configuration.nix
     ../../modules/users.nix
     ./service-motd.nix
     ./service-tools.nix
   ];
 
   networking.hostName = "ilenovo";
+
+  # EFI /boot from hardware-configuration.nix
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
   services.xserver.enable = true;
   services.displayManager.gdm.enable = true;
