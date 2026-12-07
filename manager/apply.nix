@@ -359,7 +359,7 @@ let
         ps.secretstorage
       ]);
     in
-    pkgs.writeShellScript "nixos-manager-configs" ''exec ${python}/bin/python3 ${./managed-configs.py} "$@"'';
+    pkgs.writeShellScript "nixos-manager-configs" ''exec ${python}/bin/python3 ${../nixos/managed-configs.py} "$@"'';
   # Rendered at /run/secrets/rendered/<name>.
   # shortcut: names can collide, so the check fails with a conflict: two paths of one
   # user that differ only in characters a store name cannot hold (/ included), or

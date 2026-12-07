@@ -15,16 +15,21 @@ This tree is for **testing what the video sells**: shared flake → encrypted se
 
 Users (all hosts): **`admin1`**, **`user1`**, **`user2`** (not John/Admin). Lab passwords `changeme`.
 
-## Layout (video starter)
+## Layout (dendritic — same *shape* as flakebasic)
 
-- `flake.nix` — inputs + every `hosts/<name>/` → `nixosConfigurations.<name>` + **`colmenaHive`**
-- `hosts/<name>/` — `default.nix`, `managed.json` (console edits), hostname services
-- `modules/common.nix` — **comin** for everyone + secrets/report hooks
-- `modules/managed.nix` — applies `managed.json` without rewriting hand Nix
-- `modules/secrets.nix` — **sops-nix** wiring (nixos-manager fills `secrets/` + `.sops.yaml`)
+Branch `dendritic-layout` (merge to `main` after the forked console can write here).
+
+- `flake.nix` — thin: `flake-parts` + `import-tree ./modules`
+- `modules/computers.nix` — host menu (feature lists) + **`colmenaHive`**
+- `modules/features/` — toggles (desktop, network, host-*, fleet-common, …)
+- `modules/flake-output.nix` — collects `flake.modules.nixos.*`
+- `manager/apply.nix` + `manager/hosts/<name>/managed.json` — console write sink
+- `nixos/` — plain NixOS modules (comin/sops/secrets/…) imported by features
+- `hosts/<name>/` — hardware only (`hardware-configuration.nix` when real)
 - `home/` — home-manager for the three test users
-- **`COLMENA.md`** — push-deploy from zenbook with Colmena (alongside comin pull)
-- **`DESIGN-B.md`** — after Tailscale join, pull named secrets from zenbook sidecar `:8081`
+- **`COLMENA.md`** / **`DESIGN-B.md`** — push deploy / mesh secrets
+
+Forked console: `github.com/jdnitrap/nixos-manager` (GUI kept; dendritic writes). Daily flakebasic is not edited.
 
 ## Try the video loop (high level)
 
