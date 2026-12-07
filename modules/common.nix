@@ -6,6 +6,7 @@
     ./binary-cache.nix
     ./secrets.nix
     ./tailscale-auth.nix
+    ./fleet-rebuild.nix
   ];
 
   nix.settings.experimental-features = [
