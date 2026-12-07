@@ -1,9 +1,14 @@
-# Plain recipient lines for modules/secrets.nix (match: age1… # hostname)
-  - age147c069ehx40kdfyllzzuksdvu69kajdy4uu6f2d2v82rs4qwy4msj9xsj6 # ilenovo
-  - age1p94622q2l9xjq67qatcjyx6xckn2me696gg64wmjz4jp0pyr7y8sshud55 # nixos-manager
+# Written by nixos-manager (Settings → Secrets) when a machine's key is added or
+# removed: who can open each file in secrets/. A machine's key is its SSH host key,
+# in secrets/hosts/<name>.pub; edits here are replaced.
 creation_rules:
-  - path_regex: secrets/(common|hosts/.*)\.json$
+  - path_regex: '^secrets/common\.json$'
     key_groups:
       - age:
-          - age147c069ehx40kdfyllzzuksdvu69kajdy4uu6f2d2v82rs4qwy4msj9xsj6
-          - age1p94622q2l9xjq67qatcjyx6xckn2me696gg64wmjz4jp0pyr7y8sshud55
+          - age147c069ehx40kdfyllzzuksdvu69kajdy4uu6f2d2v82rs4qwy4msj9xsj6 # ilenovo
+          - age1p94622q2l9xjq67qatcjyx6xckn2me696gg64wmjz4jp0pyr7y8sshud55 # this nixos-manager server
+  - path_regex: '^secrets/hosts/ilenovo\.json$'
+    key_groups:
+      - age:
+          - age147c069ehx40kdfyllzzuksdvu69kajdy4uu6f2d2v82rs4qwy4msj9xsj6 # ilenovo
+          - age1p94622q2l9xjq67qatcjyx6xckn2me696gg64wmjz4jp0pyr7y8sshud55 # this nixos-manager server
