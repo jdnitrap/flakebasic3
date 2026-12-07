@@ -24,6 +24,7 @@ Users (all hosts): **`admin1`**, **`user1`**, **`user2`** (not John/Admin). Lab 
 - `modules/secrets.nix` — **sops-nix** wiring (nixos-manager fills `secrets/` + `.sops.yaml`)
 - `home/` — home-manager for the three test users
 - **`COLMENA.md`** — push-deploy from zenbook with Colmena (alongside comin pull)
+- **`DESIGN-B.md`** — after Tailscale join, pull named secrets from zenbook sidecar `:8081`
 
 ## Try the video loop (high level)
 

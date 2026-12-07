@@ -7,7 +7,11 @@
     ./secrets.nix
     ./tailscale-auth.nix
     ./fleet-rebuild.nix
+    ./fleet-secrets-pull.nix
   ];
+
+  # Design B: after Tailscale join, pull named secrets from zenbook sidecar :8081.
+  fleet.meshSecrets.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"
