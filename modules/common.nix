@@ -27,9 +27,9 @@
     ];
   };
 
-  # Address machines use to reach the nixos-manager console on zenbook-um3406ga.
-  # Set after the console is up, e.g. "http://100.112.170.12:8080" (Tailscale).
-  fleet.deployReport.url = null;
+  # After Tailscale auth-key join, machines reach the console over the mesh.
+  # zenbook-um3406ga Tailscale IPv4 (update if that IP changes).
+  fleet.deployReport.url = "http://100.112.170.12:8080";
 
   fleet.binaryCache = {
     url = null;
