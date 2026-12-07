@@ -99,10 +99,7 @@
         // lib.genAttrs hosts mkColmenaNode
       );
 
-      packages.${system}.colmena = colmena.packages.${system}.colmena;
-      apps.${system}.colmena = {
-        type = "app";
-        program = "${colmena.packages.${system}.colmena}/bin/colmena";
-      };
+      # CLI: install pkgs.colmena on zenbook (dendritic feature `colmena`, nixpkgs ≥ 0.5).
+      # Fleet nixpkgs may still ship 0.4, which cannot eval colmenaHive cleanly.
     };
 }

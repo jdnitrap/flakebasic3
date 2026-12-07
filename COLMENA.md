@@ -12,7 +12,7 @@ Do not run Colmena and a local `fr` / comin switch on the same host at the same 
 ## From zenbook
 
 ```bash
-cd /home/John/Documents/Flakes/flakebasic3   # or: nix flake clone …
+cd /home/John/Documents/Flakes/flakebasic3
 
 # One host
 colmena apply --on ilenovo
@@ -24,10 +24,10 @@ colmena apply --on @fleet
 colmena build --on ilenovo
 ```
 
-Or without installing the CLI:
+Install the CLI on zenbook via dendritic flakebasic feature `colmena` (`pkgs.colmena` ≥ 0.5), then rebuild. Without that package yet:
 
 ```bash
-nix run /home/John/Documents/Flakes/flakebasic3#colmena -- apply --on ilenovo
+nix shell nixpkgs/nixos-26.11#colmena -c colmena apply --on ilenovo
 ```
 
 Targets use MagicDNS hostnames (`ilenovo`, …). Target user is `admin1` with `sudo`.
@@ -36,4 +36,5 @@ Targets use MagicDNS hostnames (`ilenovo`, …). Target user is `admin1` with `s
 
 - Host on Tailscale (auth key / already joined)
 - Tailscale SSH or normal SSH working for `admin1@host` with sudo
-- This flake’s `colmenaHive` output (Colmena ≥ 0.6)
+- This flake’s `colmenaHive` output (`colmena.lib.makeHive`)
+- Colmena CLI **0.5+** (0.4 from older nixpkgs cannot eval the hive cleanly)
