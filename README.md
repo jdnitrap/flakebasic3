@@ -17,12 +17,13 @@ Users (all hosts): **`admin1`**, **`user1`**, **`user2`** (not John/Admin). Lab 
 
 ## Layout (video starter)
 
-- `flake.nix` — inputs + every `hosts/<name>/` → `nixosConfigurations.<name>`
+- `flake.nix` — inputs + every `hosts/<name>/` → `nixosConfigurations.<name>` + **`colmenaHive`**
 - `hosts/<name>/` — `default.nix`, `managed.json` (console edits), hostname services
 - `modules/common.nix` — **comin** for everyone + secrets/report hooks
 - `modules/managed.nix` — applies `managed.json` without rewriting hand Nix
 - `modules/secrets.nix` — **sops-nix** wiring (nixos-manager fills `secrets/` + `.sops.yaml`)
 - `home/` — home-manager for the three test users
+- **`COLMENA.md`** — push-deploy from zenbook with Colmena (alongside comin pull)
 
 ## Try the video loop (high level)
 
@@ -42,6 +43,8 @@ cd /home/John/Documents/Flakes/flakebasic3
 nix flake metadata
 nix eval '.#nixosConfigurations' --apply 'x: builtins.attrNames x'
 nix eval '.#nixosConfigurations.ilenovo.config.networking.hostName'
+nix eval '.#colmenaHive.nodes' --apply 'x: builtins.attrNames x'
+# Immediate push (needs SSH as admin1): colmena apply --on ilenovo
 ```
 
 Hardware is a **placeholder** until you install for real (`modules/hardware-placeholder.nix`). For ilenovo, copy a real `hardware-configuration.nix` into `hosts/ilenovo/` before a production switch.

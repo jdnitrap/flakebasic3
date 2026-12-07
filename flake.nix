@@ -1,5 +1,5 @@
 {
-  description = "flakebasic3 — one repo, every machine (nixos-manager / comin / sops video path)";
+  description = "flakebasic3 — one repo, every machine (nixos-manager / comin / sops / colmena)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -23,30 +23,86 @@
       url = "github:TheOlympusCloud/nixos-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Push deploys from zenbook over Tailscale (alongside comin pull).
+    colmena = {
+      url = "github:nix-community/colmena";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, ... }@inputs:
+    { self, nixpkgs, colmena, ... }@inputs:
     let
+      lib = nixpkgs.lib;
+      system = "x86_64-linux";
+
+      hostModules =
+        name: [
+          ./hosts/${name}
+          (import ./modules/managed.nix ./hosts/${name}/managed.json)
+          ./modules/common.nix
+          inputs.comin.nixosModules.comin
+          inputs.home-manager.nixosModules.home-manager
+        ];
+
       mkHost =
         name:
         nixpkgs.lib.nixosSystem {
+          inherit system;
           specialArgs = { inherit inputs; };
-          modules = [
-            ./hosts/${name}
-            (import ./modules/managed.nix ./hosts/${name}/managed.json)
-            ./modules/common.nix
-            inputs.comin.nixosModules.comin
-            inputs.home-manager.nixosModules.home-manager
-          ];
+          modules = hostModules name;
         };
+
       hosts = builtins.attrNames (
-        nixpkgs.lib.filterAttrs (
+        lib.filterAttrs (
           name: type: type == "directory" && builtins.pathExists (./hosts + "/${name}/default.nix")
         ) (builtins.readDir ./hosts)
       );
+
+      # Colmena node: same modules as nixosConfigurations + deploy over Tailscale MagicDNS.
+      mkColmenaNode =
+        name:
+        {
+          deployment = {
+            # Short MagicDNS name on the tailnet (ilenovo, etc.).
+            targetHost = name;
+            targetUser = "admin1";
+            privilegeEscalationCommand = [
+              "sudo"
+              "-H"
+              "--"
+            ];
+            tags = [
+              "fleet"
+              name
+            ];
+            # Build on zenbook, activate on the target (good for weak laptops).
+            buildOnTarget = false;
+          };
+          imports = hostModules name;
+        };
     in
     {
-      nixosConfigurations = nixpkgs.lib.genAttrs hosts mkHost;
+      nixosConfigurations = lib.genAttrs hosts mkHost;
+
+      # Colmena 0.6+: expose colmenaHive (not legacy `colmena` alone).
+      colmenaHive = colmena.lib.makeHive (
+        {
+          meta = {
+            nixpkgs = import nixpkgs {
+              inherit system;
+              overlays = [ ];
+            };
+            specialArgs = { inherit inputs; };
+          };
+        }
+        // lib.genAttrs hosts mkColmenaNode
+      );
+
+      packages.${system}.colmena = colmena.packages.${system}.colmena;
+      apps.${system}.colmena = {
+        type = "app";
+        program = "${colmena.packages.${system}.colmena}/bin/colmena";
+      };
     };
 }
