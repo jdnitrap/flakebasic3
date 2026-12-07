@@ -26,8 +26,9 @@
     ];
   };
 
-  # Address machines use to reach the nixos-manager console (set when console is up).
-  fleet.deployReport.url = null; # e.g. "http://nixos-manager:8080" or Tailscale IP
+  # Address machines use to reach the nixos-manager console on zenbook-um3406ga.
+  # Set after the console is up, e.g. "http://100.112.170.12:8080" (Tailscale).
+  fleet.deployReport.url = null;
 
   fleet.binaryCache = {
     url = null;

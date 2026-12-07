@@ -8,11 +8,12 @@ This tree is for **testing what the video sells**: shared flake → encrypted se
 
 | Host | Role |
 |------|------|
-| `demo1` | Basic **GNOME** desktop + two hostname services (motd, tools) |
-| `demo2` | Basic **Plasma** desktop + two hostname services (motd, tools) |
-| `nixos-manager` | Console box (`services.nixos-manager` on :8080) |
+| `ilenovo` | **Real-hardware test machine** (GNOME + SSH + Tailscale). Cut this box over to `.#ilenovo` when ready. |
+| `demo1` | Disposable **GNOME** demo (VM/lab) |
+| `demo2` | Disposable **Plasma** demo (VM/lab) |
+| `nixos-manager` | Optional in-fleet console host. **Live console runs on zenbook-um3406ga** (dendritic `flakebasic`) and manages **this** repo. |
 
-Users (all hosts): **`admin1`**, **`user1`**, **`user2`** (not John/Admin).
+Users (all hosts): **`admin1`**, **`user1`**, **`user2`** (not John/Admin). Lab passwords `changeme`.
 
 ## Layout (video starter)
 
@@ -25,14 +26,14 @@ Users (all hosts): **`admin1`**, **`user1`**, **`user2`** (not John/Admin).
 
 ## Try the video loop (high level)
 
-1. Push this repo (public GitHub or Forgejo).
-2. Install / switch a VM as `.#nixos-manager`, set password hash, open `:8080`.
-3. Connect the git remote in the console (Settings).
-4. Point `modules/common.nix` comin `url` at that remote (already set to GitHub path).
-5. Bring up `demo1` / `demo2` VMs with matching hostnames; comin pulls `main`.
-6. Edit in console or by hand → check → commit → push → watch Deployments.
+1. Push this repo (GitHub: `jdnitrap/flakebasic3`).
+2. On **zenbook-um3406ga**, enable `services.nixos-manager` from dendritic **flakebasic** (feature `nixos-manager-console`), with `remote` = this repo URL and a password hash file.
+3. Open the console (`:8080`), confirm it cloned/pushes this fleet.
+4. Comin `url` in `modules/common.nix` already points at this GitHub remote.
+5. Cut **ilenovo** over to `nixos-rebuild … #ilenovo` (replace placeholder hardware with real `hardware-configuration.nix`), then use secrets/report tokens from the console.
+6. Edit in console or by hand → check → commit → push → comin on ilenovo pulls `main`.
 
-See **`VIDEO.md`** for a chapter-style map to the YouTube talk.
+`demo1` / `demo2` stay available for disposable trials. See **`VIDEO.md`** for a chapter-style map to the YouTube talk.
 
 ## Local checks (no metal switch required)
 
@@ -40,7 +41,7 @@ See **`VIDEO.md`** for a chapter-style map to the YouTube talk.
 cd /home/John/Documents/Flakes/flakebasic3
 nix flake metadata
 nix eval '.#nixosConfigurations' --apply 'x: builtins.attrNames x'
-nix eval '.#nixosConfigurations.demo1.config.networking.hostName'
+nix eval '.#nixosConfigurations.ilenovo.config.networking.hostName'
 ```
 
-Hardware is a **placeholder** until you install for real (`modules/hardware-placeholder.nix`).
+Hardware is a **placeholder** until you install for real (`modules/hardware-placeholder.nix`). For ilenovo, copy a real `hardware-configuration.nix` into `hosts/ilenovo/` before a production switch.

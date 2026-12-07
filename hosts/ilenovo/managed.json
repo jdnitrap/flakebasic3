@@ -1,0 +1,13 @@
+{
+  "packages": ["git", "htop", "tailscale"],
+  "settings": {
+    "services": {
+      "openssh": {
+        "enable": true
+      },
+      "tailscale": {
+        "enable": true
+      }
+    }
+  }
+}
