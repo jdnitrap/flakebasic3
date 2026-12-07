@@ -21,9 +21,9 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Stock upstream until jdnitrap fork cutover; console still runs on zenbook.
+    # Template host entry may import the module; live console is on zenbook via flakebasic.
     nixos-manager = {
-      url = "github:TheOlympusCloud/nixos-manager";
+      url = "github:jdnitrap/flake-management";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     colmena = {
