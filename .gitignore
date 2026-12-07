@@ -2,5 +2,6 @@ result
 result-*
 *.qcow2
 .grok-write-*.tmp
-secrets/*.json
-!secrets/.gitkeep
+# Encrypted sops JSON belongs in git. Ignore only local plaintext accidents:
+secrets/*.plain.json
+secrets/**/*.plain.json

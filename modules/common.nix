@@ -5,6 +5,7 @@
     ./report-deployments.nix
     ./binary-cache.nix
     ./secrets.nix
+    ./tailscale-auth.nix
   ];
 
   nix.settings.experimental-features = [
